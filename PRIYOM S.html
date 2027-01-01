@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRIYOM VARIETY STORE & TAILORING — Smart Shop Portal</title>
+<meta property="og:title" content="PRIYOM VARIETY STORE - Babugram">
+<meta property="og:description" content="Blouse, churidar, lehenga stitching, bag chain & runner repair, teddy bears, gifts & variety items.">
+<meta property="og:type" content="website">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js"></script>
+<script>
+tailwind.config = {
+    theme: {
+        extend: {
+            colors: { brand: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',600:'#0d9488',700:'#0f766e',800:'#115e59',900:'#134e4a' } },
+            fontFamily: { sans: ['Inter','sans-serif'] }
+        }
+    }
+};
+</script>
+<style>
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:#f1f5f9; }
+::-webkit-scrollbar-thumb { background:#cbd5e1; border-radius:4px; }
+::-webkit-scrollbar-thumb:hover { background:#94a3b8; }
+@media print {
+    body * { visibility:hidden; }
+    .printable-portal, .printable-portal * { visibility:visible; }
+    .printable-portal { position:absolute; left:0; top:0; width:100%; margin:0; padding:16px; background:#fff!important; box-shadow:none!important; border:none!important; }
+    .no-print { display:none!important; }
+}
+</style>
+</head>
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+<!-- Toast -->
+<div id="toast-banner" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 items-center gap-2 no-print">
+    <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+    <span id="toast-message">Saved</span>
+</div>
+
+<!-- Live Viewers Modal -->
+<div id="live-viewers-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-xl w-full shadow-xl overflow-hidden">
+        <div class="px-5 py-4 bg-slate-900 text-white flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <h3 class="font-bold text-sm">Live Viewers & WhatsApp Chat</h3>
+            </div>
+            <button type="button" onclick="closeLiveViewersModal()" class="text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+        <div class="p-5 space-y-4">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-2">
+                <label class="block text-[11px] font-bold text-emerald-900 uppercase">Custom WhatsApp Message</label>
+                <input type="text" id="wa-quick-message" placeholder="নমস্কার! কীভাবে সাহায্য করতে পারি?" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+            <div class="space-y-3 max-h-80 overflow-y-auto" id="live-viewers-list"></div>
+        </div>
+        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+            <button type="button" onclick="closeLiveViewersModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 text-white font-bold text-xs">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ============ CUSTOMER PORTAL VIEW ============ -->
+<div id="customer-portal-view" class="hidden min-h-screen bg-gradient-to-br from-fuchsia-50 via-amber-50 to-teal-50 py-8 px-4">
+<div class="max-w-4xl mx-auto space-y-6">
+    <div class="bg-white/95 backdrop-blur rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap justify-between items-center gap-3 no-print">
+        <div class="flex items-center flex-wrap gap-2">
+            <button type="button" onclick="switchCustomerSection('showcase')" id="cust-btn-showcase" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white shadow-sm"><i class="fa-solid fa-store mr-1"></i>Shop</button>
+            <button type="button" onclick="switchCustomerSection('booking')" id="cust-btn-booking" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100"><i class="fa-solid fa-calendar-check mr-1"></i>Book</button>
+            <button type="button" onclick="switchCustomerSection('billbook')" id="cust-btn-billbook" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100"><i class="fa-solid fa-book-open mr-1"></i>Orders</button>
+            <button type="button" onclick="switchCustomerSection('links')" id="cust-btn-links" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-50 text-cyan-800 border border-cyan-200 hover:bg-cyan-100"><i class="fa-solid fa-link mr-1"></i>Our Links</button>
+            <button type="button" onclick="chatWithShopOnWhatsApp()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</button>
+            <button type="button" onclick="copyFacebookCaption()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200"><i class="fa-solid fa-copy mr-1"></i>Copy FB Caption</button>
+            <button type="button" onclick="shareOnFacebook()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#1877F2] text-white hover:bg-blue-700"><i class="fa-brands fa-facebook mr-1"></i>Share</button>
+            <button type="button" onclick="exitCustomerView()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white hover:bg-slate-900"><i class="fa-solid fa-arrow-left mr-1"></i>Back</button>
+        </div>
+        <div id="bill-action-buttons" class="hidden items-center flex-wrap gap-2">
+            <button type="button" onclick="addChainToBill()" class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-3 py-2 rounded-lg"><i class="fa-solid fa-link mr-1"></i>+ Chain</button>
+            <button type="button" onclick="shareBillOnWhatsApp()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg"><i class="fa-brands fa-whatsapp mr-1"></i>WhatsApp</button>
+            <button type="button" onclick="downloadCustomerBillPDF()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-lg"><i class="fa-solid fa-file-pdf mr-1"></i>PDF</button>
+            <button type="button" onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold px-3 py-2 rounded-lg"><i class="fa-solid fa-print mr-1"></i>Print</button>
+        </div>
+    </div>
+
+    <!-- SHOWCASE -->
+    <div id="customer-showcase-panel" class="space-y-6">
+        <div class="rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white p-6 sm:p-8 shadow-lg">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold">Tailoring • Chain & Runner • Teddy • Gift</span>
+                        <span id="showcase-rating-badge" class="inline-block px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">★ 5.0 / 5</span>
+                    </div>
+                    <h1 id="showcase-shop-name" class="text-2xl sm:text-3xl font-extrabold uppercase">PRIYOM VARIETY STORE</h1>
+                    <p id="showcase-shop-address" class="text-sm text-white/90 font-medium mt-1">Tailor Master Tapan Da — Babugram, Raghunathpur, Purulia</p>
+                </div>
+                <div class="bg-white/15 backdrop-blur rounded-xl p-3 text-xs space-y-2">
+                    <p class="font-bold text-sm"><i class="fa-solid fa-phone mr-1.5"></i> <span id="showcase-shop-phone">9339054183</span></p>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="switchCustomerSection('booking')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs"><i class="fa-solid fa-calendar-check mr-1"></i>Book</button>
+                        <button type="button" onclick="chatWithShopOnWhatsApp()" class="px-3 py-1.5 rounded-lg bg-white text-emerald-700 hover:bg-emerald-50 font-bold text-xs"><i class="fa-brands fa-whatsapp mr-1"></i>Chat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                <h3 class="font-extrabold text-slate-900 text-sm uppercase"><i class="fa-solid fa-link text-cyan-600 mr-1"></i> Connect With Us</h3>
+                <button type="button" onclick="switchCustomerSection('links')" class="px-3 py-1 rounded-lg bg-cyan-50 text-cyan-800 border border-cyan-200 text-[11px] font-bold hover:bg-cyan-100">View All →</button>
+            </div>
+            <div id="customer-showcase-links" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="showcase-category-pills">
+            <button type="button" onclick="filterShowcaseCategory('All')" data-cat="All" class="showcase-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-slate-900 text-white shadow">All</button>
+            <button type="button" onclick="filterShowcaseCategory('Tailoring & Blouse')" data-cat="Tailoring & Blouse" class="showcase-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Tailoring</button>
+            <button type="button" onclick="filterShowcaseCategory('Bag Chain & Runner')" data-cat="Bag Chain & Runner" class="showcase-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Bag Chain</button>
+            <button type="button" onclick="filterShowcaseCategory('Teddy & Gift')" data-cat="Teddy & Gift" class="showcase-cat-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50">Teddy</button>
+        </div>
+
+        <div id="customer-showcase-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 uppercase">Blouse & Tailoring Price List</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                            <th class="py-2.5 px-4">Item</th><th class="py-2.5 px-4">Details</th><th class="py-2.5 px-4 text-right">Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody id="showcase-price-list-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+            <h3 class="text-base font-extrabold text-slate-900 uppercase">Previous Orders & Ratings</h3>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                            <th class="py-2.5 px-4">Order</th><th class="py-2.5 px-4">Customer</th><th class="py-2.5 px-4">Garment</th><th class="py-2.5 px-4">Status</th><th class="py-2.5 px-4">Rating</th><th class="py-2.5 px-4">Review</th>
+                        </tr>
+                    </thead>
+                    <tbody id="showcase-previous-orders-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOKING -->
+    <div id="customer-booking-panel" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-5">
+            <div class="border-b pb-4 border-slate-100">
+                <h2 class="text-xl font-extrabold text-slate-900"><i class="fa-solid fa-calendar-check text-emerald-600 mr-2"></i> Online Booking</h2>
+                <p class="text-xs text-slate-500 mt-0.5">Submit your tailoring or repair booking request</p>
+            </div>
+            <form id="online-booking-form" onsubmit="handleOnlineBookingSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Customer Name *</label><input type="text" id="book-cust-name" required placeholder="Your name" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Mobile Number</label><input type="tel" id="book-cust-phone" placeholder="10-digit" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Receiver Name</label><input type="text" id="book-receiver-name" placeholder="Self (if same)" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Service *</label>
+                        <select id="book-service-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none">
+                            <option>Plane Blouse Stitching</option><option>Lining Blouse Stitching</option><option>Back Design Blouse</option><option>Hata Design Blouse</option><option>Churidar / Suit</option><option>Lehenga / Ghagra</option><option>Bag Chain & Runner Repair</option><option>Teddy / Gift / Variety</option>
+                        </select>
+                    </div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Preferred Date *</label><input type="date" id="book-preferred-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rating</label>
+                        <select id="book-rating" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none">
+                            <option value="5">★★★★★ (5 - Excellent)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Time Slot</label>
+                        <select id="book-time-slot" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none">
+                            <option>Morning (9:30 AM - 12:30 PM)</option><option>Afternoon (12:30 PM - 4:30 PM)</option><option>Evening (4:30 PM - 8:00 PM)</option>
+                        </select>
+                    </div>
+                </div>
+                <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Notes</label><textarea id="book-notes" rows="2" placeholder="Design, piping, astar, lace..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none"></textarea></div>
+                <div class="flex flex-wrap justify-end gap-3 pt-2">
+                    <button type="submit" class="px-5 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold"><i class="fa-solid fa-bookmark mr-1.5"></i>Save Request</button>
+                    <button type="button" onclick="sendBookingViaWhatsApp()" class="px-5 py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"><i class="fa-brands fa-whatsapp mr-1.5"></i>Send via WhatsApp</button>
+                </div>
+            </form>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <h3 class="font-bold text-slate-800 text-sm uppercase">Recent Booking Requests</h3>
+            <div id="booking-requests-list" class="divide-y divide-slate-100 text-xs"></div>
+        </div>
+    </div>
+
+    <!-- LINKS -->
+    <div id="customer-links-panel" class="hidden space-y-6">
+        <div class="rounded-2xl bg-gradient-to-br from-cyan-600 via-indigo-600 to-purple-700 text-white p-6 sm:p-8 shadow-lg text-center">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center mb-3 border-2 border-white/40"><i class="fa-solid fa-scissors text-3xl"></i></div>
+            <h2 id="customer-links-shop-name" class="text-2xl font-extrabold uppercase">PRIYOM VARIETY STORE</h2>
+            <p id="customer-links-shop-address" class="text-xs text-white/85 mt-1">Tailor Master Tapan Da — Babugram</p>
+            <p id="customer-links-shop-phone" class="text-sm font-bold mt-1"></p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <h3 class="font-extrabold text-slate-900 text-sm uppercase"><i class="fa-solid fa-link text-cyan-600 mr-1"></i> Connect With Us</h3>
+                <div class="flex gap-2 no-print">
+                    <button type="button" onclick="copyLinksShareText()" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-[11px] font-bold"><i class="fa-solid fa-copy mr-1"></i> Copy</button>
+                    <button type="button" onclick="shareLinksNative()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-[11px] font-bold"><i class="fa-solid fa-share-nodes mr-1"></i> Share</button>
+                </div>
+            </div>
+            <div id="customer-links-grid" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- BILL -->
+    <div id="portal-bill-card" class="printable-portal hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start gap-4">
+            <div>
+                <h2 id="portal-shop-name" class="text-2xl font-bold text-slate-900 uppercase">PRIYOM VARIETY STORE</h2>
+                <p class="text-xs font-semibold text-brand-700">Tailor Master Tapan Da</p>
+                <p id="portal-shop-address" class="text-xs text-slate-600 mt-1">Babugram, Raghunathpur</p>
+            </div>
+            <div class="sm:text-right text-xs space-y-0.5">
+                <p class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-phone mr-1"></i> <span id="portal-shop-phone">9339054183</span></p>
+                <p class="font-semibold">Order: <span id="portal-order-id" class="font-mono font-bold">PVS-1001</span></p>
+                <p class="text-slate-600">Date: <span id="portal-order-date">-</span></p>
+                <p class="font-bold text-rose-700">Delivery: <span id="portal-delivery-date">-</span></p>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs">
+            <div>
+                <p class="text-slate-500 uppercase font-bold">Customer</p>
+                <p id="portal-cust-name" class="font-bold text-slate-900 text-base mt-0.5">-</p>
+                <p class="text-slate-600 mt-0.5">WhatsApp: <span id="portal-cust-phone" class="font-bold text-emerald-700">-</span></p>
+                <p class="text-slate-600 mt-1">Receiver: <span id="portal-receiver-name" class="text-indigo-700 font-bold">Self</span></p>
+            </div>
+            <div class="sm:text-right"><p class="text-slate-500 uppercase font-bold">Garment</p><p id="portal-garment-type" class="font-bold text-slate-900 text-base mt-0.5">-</p><p id="portal-order-status" class="font-semibold text-brand-700 mt-0.5">-</p><p id="portal-order-rating" class="font-bold text-amber-600 mt-0.5">★★★★★ (5/5)</p></div>
+        </div>
+        <div><p class="text-xs font-bold text-slate-700 uppercase mb-2">Measurements</p><div id="portal-measurements-list" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 border border-slate-200 rounded-xl p-3.5 bg-slate-50 text-xs"></div></div>
+        <div id="portal-bill-items-box" class="space-y-2">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+                <p class="text-xs font-bold text-slate-700 uppercase">Added Items</p>
+                <button type="button" onclick="addChainToBill()" class="no-print px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-bold"><i class="fa-solid fa-link mr-1"></i> + Chain</button>
+            </div>
+            <div id="portal-bill-items-list" class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-slate-50 text-xs"></div>
+        </div>
+        <div id="portal-bill-photos-section" class="space-y-2 hidden">
+            <p class="text-xs font-bold text-slate-700 uppercase">Photos</p>
+            <div id="portal-bill-photos-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 border border-slate-200 rounded-xl p-3 bg-slate-50"></div>
+        </div>
+        <div class="border-t-2 border-slate-800 pt-4 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <button type="button" onclick="openCustomerBillbookForCurrentOrder()" class="no-print px-4 py-2 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 text-xs font-bold"><i class="fa-solid fa-book-open mr-1"></i> All Orders</button>
+            <div class="w-full sm:w-72 space-y-1.5 text-xs">
+                <div class="flex justify-between"><span class="text-slate-600">Rate:</span><span class="font-semibold">₹<span id="portal-rate">0</span></span></div>
+                <div class="flex justify-between"><span class="text-slate-600">Extra:</span><span class="font-semibold">₹<span id="portal-extra">0</span></span></div>
+                <div class="flex justify-between border-t pt-1.5 text-sm font-bold"><span>Total:</span><span>₹<span id="portal-total">0</span></span></div>
+                <div class="flex justify-between text-emerald-700 font-semibold"><span>Advance:</span><span>₹<span id="portal-advance">0</span></span></div>
+                <div class="flex justify-between border-t pt-1.5 text-sm font-bold text-rose-700"><span>Due:</span><span>₹<span id="portal-due">0</span></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BILLBOOK -->
+    <div id="portal-billbook-panel" class="printable-portal hidden bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="border-b-2 border-slate-800 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div><span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">Previous Orders</span><h2 class="text-2xl font-extrabold text-slate-900 mt-1">Orders & Ratings</h2></div>
+            <button type="button" onclick="window.print()" class="no-print px-3.5 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold"><i class="fa-solid fa-print mr-1"></i> Print</button>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center bg-slate-50 p-3.5 rounded-xl border border-slate-200 no-print">
+            <input type="text" id="billbook-search-input" oninput="renderCustomerBillbook()" placeholder="Filter by customer, garment, order ID..." class="flex-1 px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+            <button type="button" onclick="clearBillbookFilter()" class="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">Show All</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-amber-50 border border-amber-200"><p class="text-[11px] font-bold text-amber-800 uppercase">Avg Rating</p><p id="billbook-avg-rating" class="text-xl font-extrabold text-amber-900 mt-1">★ 5.0 / 5</p></div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200"><p class="text-[11px] font-bold text-slate-500 uppercase">Total Orders</p><p id="billbook-total-count" class="text-xl font-extrabold text-slate-900 mt-1">0</p></div>
+            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200"><p class="text-[11px] font-bold text-emerald-700 uppercase">Ready/Delivered</p><p id="billbook-completed-count" class="text-xl font-extrabold text-emerald-700 mt-1">0</p></div>
+        </div>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead><tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                    <th class="py-3 px-3.5">Order</th><th class="py-3 px-3.5">Customer</th><th class="py-3 px-3.5">Garment</th><th class="py-3 px-3.5">Delivery</th><th class="py-3 px-3.5">Status</th><th class="py-3 px-3.5">Rating</th><th class="py-3 px-3.5">Review</th><th class="py-3 px-3.5 text-center no-print">Bill</th>
+                </tr></thead>
+                <tbody id="customer-billbook-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- ============ SHOP APP ============ -->
+<div id="shop-app-wrapper" class="flex h-screen overflow-hidden no-print">
+    <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0 border-r border-slate-800">
+        <div class="p-4 border-b border-slate-800 flex items-center space-x-3 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-pink-500 flex items-center justify-center text-white shadow-lg"><i class="fa-solid fa-scissors text-xl"></i></div>
+            <div><p class="font-bold text-white tracking-wide text-sm leading-tight uppercase" id="sidebar-shop-name">PRIYOM VARIETY STORE</p><span class="text-xs text-amber-300 font-medium">Tailor Master TAPAN DA</span></div>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+            <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg text-white bg-brand-600 transition-all"><i class="fa-solid fa-chart-pie w-6 text-center text-lg mr-2"></i><span>Dashboard</span></button>
+            <button type="button" onclick="prepareNewOrder()" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><i class="fa-solid fa-circle-plus w-6 text-center text-lg mr-2 text-emerald-400"></i><span>New Order</span></button>
+            <button type="button" onclick="switchTab('orders')" id="nav-orders" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><i class="fa-solid fa-clipboard-list w-6 text-center text-lg mr-2 text-sky-400"></i><span>Orders & Bills</span></button>
+            <button type="button" onclick="switchTab('customers')" id="nav-customers" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><i class="fa-solid fa-users w-6 text-center text-lg mr-2 text-amber-400"></i><span>Customers</span></button>
+            <button type="button" onclick="switchTab('bookings')" id="nav-bookings" class="nav-btn w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><span class="flex items-center"><i class="fa-solid fa-calendar-check w-6 text-center text-lg mr-2 text-pink-400"></i><span>Online Bookings</span></span><span id="sidebar-booking-badge" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-pink-500/20 text-pink-300">0</span></button>
+            <button type="button" onclick="switchTab('links')" id="nav-links" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><i class="fa-solid fa-link w-6 text-center text-lg mr-2 text-cyan-400"></i><span>Public Links</span></button>
+            <button type="button" onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center px-3 py-2.5 text-sm font-medium rounded-lg hover:bg-slate-800 hover:text-white transition-all"><i class="fa-solid fa-gear w-6 text-center text-lg mr-2 text-slate-400"></i><span>Shop Settings</span></button>
+        </nav>
+        <div class="p-3 border-t border-slate-800 space-y-2">
+            <button type="button" onclick="openCustomerShowcase()" class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow"><i class="fa-solid fa-eye"></i><span>Customer Portal</span></button>
+            <button type="button" onclick="openLiveViewersModal()" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-between">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Live Viewers</span>
+                <span id="live-viewer-count" class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">2</span>
+            </button>
+        </div>
+    </aside>
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <header class="bg-white border-b border-slate-200 px-6 py-3.5 flex flex-wrap justify-between items-center gap-3">
+            <div><h1 id="page-title" class="text-lg font-extrabold text-slate-900">Dashboard</h1><p id="page-subtitle" class="text-xs text-slate-500">Babugram, Raghunathpur</p></div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="prepareNewOrder()" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow-sm"><i class="fa-solid fa-plus mr-1"></i> New Order</button>
+                <button type="button" onclick="openCustomerShowcase()" class="px-3.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold"><i class="fa-solid fa-share-nodes mr-1"></i> Customer View</button>
+            </div>
+        </header>
+        <main class="flex-1 overflow-y-auto p-6 space-y-6">
+
+            <!-- DASHBOARD -->
+            <section id="tab-dashboard" class="tab-panel space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Total Orders</p><p id="stat-total-orders" class="text-2xl font-extrabold text-slate-900 mt-1">0</p><p class="text-xs text-slate-500 mt-1">Active & completed</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Pending</p><p id="stat-pending-orders" class="text-2xl font-extrabold text-amber-600 mt-1">0</p><p class="text-xs text-slate-500 mt-1">In stitching</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Advance Collected</p><p id="stat-total-advance" class="text-2xl font-extrabold text-emerald-600 mt-1">₹0</p><p class="text-xs text-slate-500 mt-1">Received</p></div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm"><p class="text-xs font-bold text-slate-500 uppercase">Balance Due</p><p id="stat-total-due" class="text-2xl font-extrabold text-rose-600 mt-1">₹0</p><p class="text-xs text-slate-500 mt-1">Pending</p></div>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+                    <div class="flex justify-between items-center mb-4"><h2 class="text-sm font-extrabold text-slate-900 uppercase">Recent Orders</h2><button type="button" onclick="switchTab('orders')" class="text-xs font-bold text-brand-700 hover:underline">View All</button></div>
+                    <div id="dashboard-recent-orders" class="divide-y divide-slate-100 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- NEW ORDER -->
+            <section id="tab-new-order" class="tab-panel hidden">
+                <form id="order-form" onsubmit="handleOrderSubmit(event)" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-6 max-w-5xl">
+                    <input type="hidden" id="order-edit-id">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-4">
+                        <div><h2 id="order-form-title" class="text-lg font-extrabold text-slate-900">Create New Order</h2><p class="text-xs text-slate-500">Customer details, measurements, photos & billing</p></div>
+                        <span class="px-3 py-1 rounded-full bg-brand-50 text-brand-800 border border-brand-200 text-xs font-mono font-bold" id="order-id-preview">PVS-1003</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Customer Name *</label><input type="text" id="inp-cust-name" required placeholder="e.g. Susmita Mahato" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">WhatsApp / Phone *</label><input type="tel" id="inp-cust-phone" placeholder="10-digit WhatsApp number" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Receiver</label><input type="text" id="inp-receiver-name" placeholder="Self" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Garment *</label>
+                            <select id="inp-garment-type" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none">
+                                <option>Plane Blouse</option><option>Lining Blouse</option><option>Design Blouse</option><option>Churidar / Salwar Suit</option><option>Lehenga / Ghagra</option><option>Bag Chain & Runner</option><option>Teddy & Gift Item</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Booking Date</label><input type="date" id="inp-order-date" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Delivery Date *</label><input type="date" id="inp-delivery-date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                    </div>
+
+                    <div class="bg-purple-50/70 border border-purple-200 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="text-xs font-extrabold text-purple-950 uppercase"><i class="fa-solid fa-camera-retro mr-1"></i> Auto-fill from Photo (OCR)</h3>
+                            <button type="button" onclick="clearAutoFillPhoto()" class="text-[11px] font-bold text-rose-600 hover:underline">Clear</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label for="autofill-photo-input" class="block text-[11px] font-bold text-purple-900 uppercase mb-1">Upload Hard Copy Photo</label>
+                                <input type="file" id="autofill-photo-input" accept="image/*" capture="environment" onchange="handleAutoFillPhoto(event)" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-purple-100 file:text-purple-700 hover:file:bg-purple-200">
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <button type="button" id="autofill-scan-btn" onclick="runAutoFillOCR()" class="hidden px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-bold shadow"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Scan</button>
+                                    <button type="button" id="autofill-save-photo-btn" onclick="saveAutoFillPhotoToSlots()" class="hidden px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-bold shadow"><i class="fa-solid fa-floppy-disk mr-1"></i> Save</button>
+                                </div>
+                                <p class="text-[10px] text-purple-700 mt-2"><i class="fa-solid fa-circle-info mr-1"></i> Komor, Chati, Hata লেবেল স্পষ্ট করে লিখুন</p>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-purple-900 uppercase mb-1">Preview</label>
+                                <div id="autofill-photo-preview" class="border border-purple-200 rounded-lg h-40 bg-white flex items-center justify-center text-[11px] text-slate-400 overflow-hidden">No photo</div>
+                            </div>
+                        </div>
+                        <div id="autofill-progress" class="hidden bg-purple-100 border border-purple-300 rounded-lg px-3 py-2 text-[11px] font-semibold text-purple-900"><i class="fa-solid fa-spinner fa-spin mr-1"></i> <span id="autofill-progress-text">Reading...</span></div>
+                        <div id="autofill-result" class="hidden space-y-2">
+                            <p class="text-[11px] font-bold text-purple-900 uppercase">Detected Text:</p>
+                            <pre id="autofill-ocr-text" class="text-[11px] bg-white border border-purple-200 rounded-lg p-2.5 max-h-32 overflow-y-auto whitespace-pre-wrap font-mono text-slate-700"></pre>
+                            <p id="autofill-summary" class="text-[11px] font-semibold text-emerald-700"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
+                        <h3 class="text-xs font-extrabold text-slate-800 uppercase">Measurements</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Komor</label><input type="text" id="m-komor" placeholder="30" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Chati</label><input type="text" id="m-chati" placeholder="36" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Hata</label><input type="text" id="m-hata" placeholder="9" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Mohori</label><input type="text" id="m-mohori" placeholder="11" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Jhul</label><input type="text" id="m-jhul" placeholder="14.5" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Sid</label><input type="text" id="m-sid" placeholder="6.5" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Back</label><input type="text" id="m-back" placeholder="9.5" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">BP</label><input type="text" id="m-bp" placeholder="9.5" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+                            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+                                <div class="flex justify-between items-center"><label for="m-photo-slot-1" class="text-[11px] font-extrabold text-slate-800 uppercase">Photo Slot 1</label><button type="button" onclick="clearMeasurementSlot('slot1')" class="text-[11px] font-bold text-rose-600 hover:underline">Clear</button></div>
+                                <input type="file" id="m-photo-slot-1" accept="image/*" multiple onchange="handleMeasurementPhotosChange(event, 'slot1')" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                                <div id="preview-photo-slot-1" class="grid grid-cols-3 gap-2 min-h-[56px]"></div>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2.5">
+                                <div class="flex justify-between items-center"><label for="m-photo-slot-2" class="text-[11px] font-extrabold text-slate-800 uppercase">Photo Slot 2</label><button type="button" onclick="clearMeasurementSlot('slot2')" class="text-[11px] font-bold text-rose-600 hover:underline">Clear</button></div>
+                                <input type="file" id="m-photo-slot-2" accept="image/*" multiple onchange="handleMeasurementPhotosChange(event, 'slot2')" class="block w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pink-50 file:text-pink-700 hover:file:bg-pink-100">
+                                <div id="preview-photo-slot-2" class="grid grid-cols-3 gap-2 min-h-[56px]"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-4 space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <h3 class="text-xs font-extrabold text-amber-950 uppercase">Price List & Rate</h3>
+                            <button type="button" onclick="applyPriceListToRate()" class="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold shadow-sm"><i class="fa-solid fa-calculator mr-1"></i> Recalculate</button>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 text-xs">
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-plane-blouse" checked onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Plane Blouse</span><input type="number" id="rate-plane-blouse" min="0" value="120" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-back-design" onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Back Design</span><input type="number" id="rate-back-design" min="0" value="80" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-hata-design" onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Hata Design</span><input type="number" id="rate-hata-design" min="0" value="60" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-piping" onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Piping</span><input type="number" id="rate-piping" min="0" value="30" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-astar" checked onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Astar</span><input type="number" id="rate-astar" min="0" value="60" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                            <label class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-amber-200 cursor-pointer"><span class="flex items-center gap-2 font-bold text-slate-800"><input type="checkbox" id="price-lace" onchange="applyPriceListToRate()" class="rounded text-brand-600 focus:ring-brand-500">Lace</span><input type="number" id="rate-lace" min="0" value="40" oninput="applyPriceListToRate()" class="w-20 px-2 py-1 bg-slate-50 border border-slate-300 rounded text-right font-bold"></label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rating</label>
+                            <select id="inp-rating" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none">
+                                <option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option>
+                            </select>
+                        </div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Notes</label><input type="text" id="inp-measurements" placeholder="e.g. potli button, back hook..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Rate (₹)</label><input type="number" id="inp-rate" min="0" value="180" oninput="updateOrderFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Extra (₹)</label><input type="number" id="inp-extra" min="0" value="0" oninput="updateOrderFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Advance (₹)</label><input type="number" id="inp-advance" min="0" value="100" oninput="updateOrderFormPreview()" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none"></div>
+                        <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Status</label>
+                            <select id="inp-status" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none">
+                                <option>Pending</option><option>Cutting</option><option>Stitching</option><option>Ready</option><option>Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4 text-xs">
+                        <div class="flex flex-wrap gap-6">
+                            <span>Total: <strong class="text-slate-900 text-sm">₹<span id="form-calc-total">180</span></strong></span>
+                            <span>Advance: <strong class="text-emerald-700 text-sm">₹<span id="form-calc-advance">100</span></strong></span>
+                            <span>Due: <strong class="text-rose-700 text-sm">₹<span id="form-calc-due">80</span></strong></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="switchTab('orders')" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold">Cancel</button>
+                            <button type="submit" class="px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold shadow">Save & Open Bill</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- ORDERS -->
+            <section id="tab-orders" class="tab-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap justify-between items-center gap-3">
+                    <input type="text" id="orders-search-input" oninput="renderOrdersTable()" placeholder="Search order ID, customer..." class="flex-1 min-w-[220px] px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-brand-500 focus:bg-white focus:outline-none">
+                    <select id="orders-status-filter" onchange="renderOrdersTable()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-xs font-semibold">
+                        <option value="All">All Statuses</option><option>Pending</option><option>Cutting</option><option>Stitching</option><option>Ready</option><option>Delivered</option>
+                    </select>
+                </div>
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead><tr class="bg-slate-100 text-slate-700 uppercase font-bold border-b border-slate-200">
+                            <th class="py-3 px-4">Order</th><th class="py-3 px-4">Customer</th><th class="py-3 px-4">Garment</th><th class="py-3 px-4">Rating</th><th class="py-3 px-4">Delivery</th><th class="py-3 px-4">Status</th><th class="py-3 px-4 text-right">Due</th><th class="py-3 px-4 text-center">Actions</th>
+                        </tr></thead>
+                        <tbody id="orders-table-tbody" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CUSTOMERS -->
+            <section id="tab-customers" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <h2 class="text-sm font-extrabold text-slate-900 uppercase">Customer Directory & Ledger</h2>
+                    <div id="customers-directory-list" class="divide-y divide-slate-100 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- BOOKINGS -->
+            <section id="tab-bookings" class="tab-panel hidden">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-sm font-extrabold text-slate-900 uppercase">Online Booking Requests</h2>
+                        <button type="button" onclick="openCustomerBookingDirect()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">Open Form</button>
+                    </div>
+                    <div id="owner-bookings-list" class="divide-y divide-slate-100 text-xs"></div>
+                </div>
+            </section>
+
+            <!-- LINKS -->
+            <section id="tab-links" class="tab-panel hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-100 pb-3">
+                        <div><h2 class="text-sm font-extrabold text-slate-900 uppercase"><i class="fa-solid fa-link text-cyan-600 mr-1"></i> Public Links Manager</h2><p class="text-xs text-slate-500">Facebook, WhatsApp, Live — সব লিংক এক জায়গায়</p></div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="copyLinksShareText()" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 text-xs font-bold"><i class="fa-solid fa-copy mr-1"></i> Copy Text</button>
+                            <button type="button" onclick="shareLinksNative()" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold"><i class="fa-solid fa-share-nodes mr-1"></i> Share</button>
+                            <button type="button" onclick="copySingleShareLink()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white hover:bg-slate-900 text-xs font-bold"><i class="fa-solid fa-link mr-1"></i> Copy URL</button>
+                        </div>
+                    </div>
+                    <form id="link-form" onsubmit="handleLinkSubmit(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                        <input type="hidden" id="link-edit-id">
+                        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Platform *</label><input type="text" id="link-platform" required placeholder="Facebook / Live" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                        <div class="sm:col-span-2"><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">URL *</label><input type="text" id="link-url" required placeholder="https://..." class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none"></div>
+                        <div><label class="block text-[11px] font-bold text-slate-700 uppercase mb-1">Style</label>
+                            <select id="link-color" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-brand-500 focus:outline-none">
+                                <option value="facebook">Facebook (Blue)</option><option value="whatsapp">WhatsApp (Green)</option><option value="live">Live (Red)</option><option value="youtube">YouTube (Red)</option><option value="instagram">Instagram (Gradient)</option><option value="telegram">Telegram (Sky)</option><option value="custom">Custom</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4 flex justify-end gap-2 pt-1">
+                            <button type="button" onclick="resetLinkForm()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">Cancel</button>
+                            <button type="submit" class="px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow"><i class="fa-solid fa-plus mr-1"></i> Add Link</button>
+                        </div>
+                    </form>
+                    <div><h3 class="text-xs font-extrabold text-slate-700 uppercase mb-2">All Links</h3><div id="admin-links-list" class="divide-y divide-slate-100 text-xs border border-slate-200 rounded-xl bg-white"></div></div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section id="tab-settings" class="tab-panel hidden">
+                <form id="settings-form" onsubmit="handleSettingsSubmit(event)" class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4 max-w-2xl">
+                    <h2 class="text-lg font-extrabold text-slate-900 border-b border-slate-100 pb-3">Shop Settings</h2>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Shop Name</label><input type="text" id="set-shop-name" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Phone / WhatsApp</label><input type="text" id="set-shop-phone" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"></div>
+                    <div><label class="block text-xs font-bold text-slate-700 uppercase mb-1">Address</label><input type="text" id="set-shop-address" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm"></div>
+                    <button type="submit" class="px-5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold shadow">Save Settings</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</div>
+
+<!-- ============ SHARED LINKS OVERLAY ============ -->
+<div id="shared-links-view" class="hidden fixed inset-0 z-[100] bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 overflow-y-auto">
+    <div class="min-h-full flex items-center justify-center p-4 py-10">
+        <div class="w-full max-w-md space-y-4">
+            <div class="text-center text-white mb-6">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center mb-3 border-2 border-white/40"><i class="fa-solid fa-scissors text-3xl"></i></div>
+                <h1 id="shared-shop-name" class="text-2xl font-extrabold">PRIYOM VARIETY STORE</h1>
+                <p id="shared-shop-address" class="text-xs text-white/80 mt-1"></p>
+                <p id="shared-shop-phone" class="text-sm font-bold mt-1"></p>
+            </div>
+            <div id="shared-links-grid" class="space-y-3"></div>
+            <div class="text-center text-white/70 text-[11px] pt-4">Powered by <strong>PRIYOM VARIETY STORE</strong> &copy; 2026</div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ==================== CONSTANTS ==================== */
+const STORAGE_KEYS = { SHOP:'pvs_shop_v2', ORDERS:'pvs_orders_v4', BOOKINGS:'pvs_bookings_v2', LINKS:'pvs_links_v1' };
+const CHAIN_RATE = 40;
+
+const PRICE_LIST_ITEMS = [
+    { id:'plane-blouse', name:'Plane Blouse', desc:'Standard plain blouse stitching', defaultRate:120 },
+    { id:'back-design', name:'Back Design', desc:'Potli, dori, cutout back work', defaultRate:80 },
+    { id:'hata-design', name:'Hata Design', desc:'Puff, frill, or designer sleeve', defaultRate:60 },
+    { id:'piping', name:'Piping', desc:'Matching or contrast piping', defaultRate:30 },
+    { id:'astar', name:'Astar', desc:'Cotton/satin lining', defaultRate:60 },
+    { id:'lace', name:'Lace', desc:'Border lace or trim', defaultRate:40 }
+];
+
+const SHOWCASE_ITEMS = [
+    { id:'item-1', category:'Tailoring & Blouse', title:'Designer Lining Blouse Stitching', price:'₹120 onwards', badge:'Popular', desc:'Plane blouse, astar, back design, hata design, piping & lace.', image:'https://placehold.co/600x320/ec4899/ffffff?text=Designer+Blouse' },
+    { id:'item-2', category:'Tailoring & Blouse', title:'Churidar, Suit & Lehenga', price:'₹350 onwards', badge:'Festive', desc:'Clean finishing for suits, anarkalis, lehengas.', image:'https://placehold.co/600x320/8b5cf6/ffffff?text=Churidar+%26+Lehenga' },
+    { id:'item-3', category:'Bag Chain & Runner', title:'Bag Chain & Runner Repair', price:'₹40 onwards', badge:'Quick Fix', desc:'Heavy-duty zipper runners, chain replacement.', image:'https://placehold.co/600x320/0d9488/ffffff?text=Bag+Chain+Repair' },
+    { id:'item-4', category:'Teddy & Gift', title:'Teddy Bears, Gifts & Variety', price:'₹99 onwards', badge:'Gift Ready', desc:'Cuddly teddies, birthday gifts, bangles, essentials.', image:'https://placehold.co/600x320/f59e0b/ffffff?text=Teddy+Gift+Items' }
+];
+
+const LIVE_VIEWERS = [
+    { name:'Ananya Chatterjee', phone:'9832145670', activity:'Viewing Orders & Ratings', time:'Just now' },
+    { name:'Rinku Mondal', phone:'9734512890', activity:'Browsing Lining Blouse', time:'2 mins ago' }
+];
+
+const LINK_STYLES = {
+    facebook: { label:'Facebook', icon:'fa-brands fa-facebook', bg:'bg-[#1877F2]', hover:'hover:bg-blue-700' },
+    whatsapp: { label:'WhatsApp', icon:'fa-brands fa-whatsapp', bg:'bg-[#25D366]', hover:'hover:bg-emerald-600' },
+    live:     { label:'Live Now', icon:'fa-solid fa-tower-broadcast', bg:'bg-rose-600', hover:'hover:bg-rose-700' },
+    youtube:  { label:'YouTube', icon:'fa-brands fa-youtube', bg:'bg-[#FF0000]', hover:'hover:bg-red-700' },
+    instagram:{ label:'Instagram', icon:'fa-brands fa-instagram', bg:'bg-gradient-to-r from-fuchsia-600 via-pink-500 to-amber-400', hover:'hover:opacity-90' },
+    telegram: { label:'Telegram', icon:'fa-brands fa-telegram', bg:'bg-[#0088CC]', hover:'hover:bg-sky-600' },
+    custom:   { label:'Link', icon:'fa-solid fa-link', bg:'bg-slate-800', hover:'hover:bg-slate-900' }
+};
+
+/* ==================== STATE ==================== */
+let state = {
+    shop: { name:'PRIYOM VARIETY STORE', phone:'9339054183', address:'Babugram, Santali Road, Raghunathpur, Purulia - 723133' },
+    orders: [
+        { id:'PVS-1001', customerName:'Rina Mahato', phone:'9832111222', receiverName:'Self', garmentType:'Lining Blouse', orderDate:'2026-12-01', deliveryDate:'2026-12-07', rating:5, measurementList:{ komor:'30', chati:'36', hata:'9', mohori:'11', jhul:'14.5', sid:'6.5', back:'9.5 (Deep)', bp:'9.5' }, measurementPhotos:{ slot1:[], slot2:[] }, selectedAddons:['Plane Blouse','Astar','Piping'], billItems:[], measurements:'Gold piping', rate:210, extra:0, advance:100, status:'Stitching' },
+        { id:'PVS-1002', customerName:'Subhajit Bauri', phone:'9734009988', receiverName:'Ayan Bauri', garmentType:'Bag Chain & Runner', orderDate:'2026-12-04', deliveryDate:'2026-12-06', rating:5, measurementList:{ komor:'-', chati:'-', hata:'-', mohori:'-', jhul:'-', sid:'-', back:'-', bp:'-' }, measurementPhotos:{ slot1:[], slot2:[] }, selectedAddons:[], billItems:[{ name:'Chain', amount:40 }], measurements:'Main compartment no. 8 runner', rate:50, extra:40, advance:50, status:'Ready' }
+    ],
+    bookings: [],
+    links: [
+        { id:'lk-1', platform:'Facebook', url:'https://facebook.com/priyomvarietystore', color:'facebook', active:true },
+        { id:'lk-2', platform:'WhatsApp', url:'https://wa.me/919339054183', color:'whatsapp', active:true },
+        { id:'lk-3', platform:'Live Now', url:'https://youtube.com/live', color:'live', active:true },
+        { id:'lk-4', platform:'YouTube', url:'https://youtube.com/@priyomvariety', color:'youtube', active:true },
+        { id:'lk-5', platform:'Instagram', url:'https://instagram.com/priyomvariety', color:'instagram', active:true }
+    ],
+    activeShowcaseCategory: 'All',
+    currentBillOrderId: 'PVS-1001',
+    formPhotos: { slot1:[], slot2:[] }
+};
+let autoFillPhotoData = null;
+
+/* ==================== HELPERS ==================== */
+function formatStars(rating) {
+    const n = Number(rating);
+    const r = Number.isFinite(n) && n >= 1 ? Math.min(5, Math.round(n)) : 5;
+    return '★'.repeat(r) + '☆'.repeat(5 - r);
+}
+
+function getAverageRating() {
+    if (!state.orders.length) return '0.0';
+    const sum = state.orders.reduce((acc, o) => acc + (Number(o.rating) || 5), 0);
+    return (sum / state.orders.length).toFixed(1);
+}
+
+function loadState() {
+    try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.SHOP));
+        const o = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS));
+        const b = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS));
+        const lk = JSON.parse(localStorage.getItem(STORAGE_KEYS.LINKS));
+        if (s) state.shop = { ...state.shop, ...s };
+        if (Array.isArray(o) && o.length) state.orders = o.map(item => ({
+            ...item, rating: Number(item.rating) || 5,
+            measurementPhotos: { slot1: Array.isArray(item.measurementPhotos?.slot1) ? item.measurementPhotos.slot1 : [], slot2: Array.isArray(item.measurementPhotos?.slot2) ? item.measurementPhotos.slot2 : [] },
+            billItems: Array.isArray(item.billItems) ? item.billItems : []
+        }));
+        if (Array.isArray(b)) state.bookings = b;
+        if (Array.isArray(lk) && lk.length) state.links = lk;
+    } catch (e) { console.warn('Storage read:', e); }
+}
+
+function saveState() {
+    try {
+        localStorage.setItem(STORAGE_KEYS.SHOP, JSON.stringify(state.shop));
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(state.orders));
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+        localStorage.setItem(STORAGE_KEYS.LINKS, JSON.stringify(state.links));
+    } catch (e) { console.warn('Storage full:', e); alert('স্টোরেজ পূর্ণ!'); }
+}
+
+function showToast(msg) {
+    const banner = document.getElementById('toast-banner');
+    const text = document.getElementById('toast-message');
+    text.textContent = msg;
+    banner.classList.remove('hidden'); banner.classList.add('flex');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => { banner.classList.add('hidden'); banner.classList.remove('flex'); }, 2600);
+}
+
+function syncShopHeaders() {
+    ['sidebar-shop-name','showcase-shop-name','portal-shop-name','customer-links-shop-name'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = state.shop.name;
+    });
+    ['showcase-shop-address','portal-shop-address','customer-links-shop-address'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = state.shop.address;
+    });
+    ['showcase-shop-phone','portal-shop-phone'].forEach(id => {
+        const el = document.getElementById(id); if (el) el.textContent = state.shop.phone;
+    });
+    const clp = document.getElementById('customer-links-shop-phone');
+    if (clp) clp.innerHTML = '<i class="fa-solid fa-phone mr-1"></i> ' + state.shop.phone;
+    const badge = document.getElementById('sidebar-booking-badge');
+    if (badge) badge.textContent = String(state.bookings.length);
+    const vc = document.getElementById('live-viewer-count');
+    if (vc) vc.textContent = String(LIVE_VIEWERS.length);
+    const rb = document.getElementById('showcase-rating-badge');
+    if (rb) rb.textContent = `★ ${getAverageRating()} / 5 (${state.orders.length} orders)`;
+}
+
+function renderAll() {
+    renderDashboard();
+    renderOrdersTable();
+    renderCustomersDirectory();
+    renderOwnerBookings();
+    renderAdminLinks();
+    renderCustomerLinks();
+    renderSettingsForm();
+    syncShopHeaders();
+}
+
+function renderSettingsForm() {
+    const n = document.getElementById('set-shop-name');
+    const p = document.getElementById('set-shop-phone');
+    const a = document.getElementById('set-shop-address');
+    if (n) n.value = state.shop.name;
+    if (p) p.value = state.shop.phone;
+    if (a) a.value = state.shop.address;
+}
+
+/* ==================== NAVIGATION ==================== */
+function switchTab(tabName) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    const panel = document.getElementById('tab-' + tabName);
+    if (panel) panel.classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('bg-brand-600', 'text-white'));
+    const activeBtn = document.getElementById('nav-' + tabName);
+    if (activeBtn) activeBtn.classList.add('bg-brand-600', 'text-white');
+    const titles = {
+        dashboard:['Dashboard Overview','Babugram, Raghunathpur — Tailoring & Variety Store'],
+        'new-order':['Order Entry','Create or update orders'],
+        orders:['Orders & Bills','Manage statuses, balances, bills'],
+        customers:['Customers','History and outstanding balances'],
+        bookings:['Online Bookings','Requests from customer portal'],
+        links:['Public Links','Facebook, WhatsApp, Live — all in one place'],
+        settings:['Shop Settings','Configure shop details']
+    };
+    const [t, sub] = titles[tabName] || ['PRIYOM VARIETY STORE',''];
+    document.getElementById('page-title').textContent = t;
+    document.getElementById('page-subtitle').textContent = sub;
+    renderAll();
+}
+
+function getNextOrderId() {
+    const nums = state.orders.map(o => parseInt(String(o.id).replace(/\D/g,''), 10) || 1000);
+    return 'PVS-' + (Math.max(1002, ...nums) + 1);
+}
+
+/* ==================== OCR ==================== */
+function handleAutoFillPhoto(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        autoFillPhotoData = { dataUrl: e.target.result, file };
+        document.getElementById('autofill-photo-preview').innerHTML = `<img src="${e.target.result}" alt="Hard copy" class="w-full h-full object-contain">`;
+        document.getElementById('autofill-scan-btn').classList.remove('hidden');
+        document.getElementById('autofill-save-photo-btn').classList.remove('hidden');
+        document.getElementById('autofill-result').classList.add('hidden');
+    };
+    reader.readAsDataURL(file);
+}
+
+function clearAutoFillPhoto() {
+    autoFillPhotoData = null;
+    const inp = document.getElementById('autofill-photo-input');
+    if (inp) inp.value = '';
+    document.getElementById('autofill-photo-preview').innerHTML = 'No photo';
+    document.getElementById('autofill-scan-btn').classList.add('hidden');
+    document.getElementById('autofill-save-photo-btn').classList.add('hidden');
+    document.getElementById('autofill-result').classList.add('hidden');
+    document.getElementById('autofill-progress').classList.add('hidden');
+}
+
+function saveAutoFillPhotoToSlots() {
+    if (!autoFillPhotoData) { showToast('No photo'); return; }
+    state.formPhotos.slot1 = [...(state.formPhotos.slot1 || []), autoFillPhotoData.dataUrl];
+    renderPhotoSlotPreviews('slot1');
+    showToast('Saved to Slot 1');
+}
+
+async function runAutoFillOCR() {
+    if (!autoFillPhotoData) { showToast('আগে ছবি আপলোড করুন'); return; }
+    if (typeof Tesseract === 'undefined') { showToast('OCR লোড হয়নি'); return; }
+    const progressBox = document.getElementById('autofill-progress');
+    const progressText = document.getElementById('autofill-progress-text');
+    const resultBox = document.getElementById('autofill-result');
+    progressBox.classList.remove('hidden');
+    resultBox.classList.add('hidden');
+    progressText.textContent = 'Starting OCR...';
+    try {
+        const result = await Tesseract.recognize(autoFillPhotoData.file, 'eng+ben', {
+            logger: (m) => {
+                if (m.status === 'recognizing text') progressText.textContent = `Reading... ${Math.round((m.progress||0)*100)}%`;
+                else if (m.status) progressText.textContent = m.status;
+            }
+        });
+        const rawText = result?.data?.text || '';
+        const cleaned = convertBengaliDigits(rawText);
+        document.getElementById('autofill-ocr-text').textContent = rawText || '(No text found)';
+        resultBox.classList.remove('hidden');
+        progressBox.classList.add('hidden');
+        const parsed = parseMeasurementText(cleaned);
+        const filled = fillMeasurementsFromParsed(parsed);
+        document.getElementById('autofill-summary').textContent = filled.length
+            ? `✅ Auto-filled: ${filled.join(', ')} — verify & correct`
+            : '⚠️ No fields detected — upload a clearer photo';
+        if (filled.length) showToast('Auto-filled ✅');
+    } catch (err) {
+        console.error(err);
+        progressBox.classList.add('hidden');
+        showToast('OCR failed — try again');
+    }
+}
+
+function convertBengaliDigits(str) {
+    const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+    return String(str || '').replace(/[০-৯]/g, d => map[d] || d);
+}
+
+const MEASUREMENT_LABELS = [
+    { key:'komor', labels:['komor','komer','waist','কোমর','কমর'] },
+    { key:'chati', labels:['chati','chest','bust','ছাতি','চাটি'] },
+    { key:'hata', labels:['hata','sleeve','হাতা'] },
+    { key:'mohori', labels:['mohori','mohri','mori','armhole','মোহরি'] },
+    { key:'jhul', labels:['jhul','length','ঝুল'] },
+    { key:'sid', labels:['sid','side','সাইড'] },
+    { key:'back', labels:['back neck','back','ব্যাক'] },
+    { key:'bp', labels:['bust point','b.p','bp','front','ফ্রন্ট'] }
+];
+
+function parseMeasurementText(text) {
+    const parsed = {};
+    if (!text) return parsed;
+    for (const entry of MEASUREMENT_LABELS) {
+        const val = extractValueAfterLabels(text, entry.labels);
+        if (val) parsed[entry.key] = val;
+    }
+    return parsed;
+}
+
+function extractValueAfterLabels(text, labels) {
+    for (const label of labels) {
+        const escaped = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp(escaped + '\\s*[:=\\-–]?\\s*([^\\n\\r]{0,40})', 'i');
+        const m = text.match(re);
+        if (m && m[1]) {
+            const val = m[1].trim();
+            const num = val.match(/(\d+(?:[.,]\d+)?)/);
+            if (num) {
+                const n = num[1].replace(',', '.');
+                const fm = val.match(/front\s*(\d+(?:[.,]\d+)?)/i);
+                if (fm) return `${n} (Front ${fm[1].replace(',', '.')})`;
+                if (/deep/i.test(val)) return `${n} (Deep)`;
+                return n;
+            }
+        }
+    }
+    return null;
+}
+
+function fillMeasurementsFromParsed(parsed) {
+    const filled = [];
+    const map = { komor:'m-komor', chati:'m-chati', hata:'m-hata', mohori:'m-mohori', jhul:'m-jhul', sid:'m-sid', back:'m-back', bp:'m-bp' };
+    for (const [key, elId] of Object.entries(map)) {
+        if (parsed[key]) {
+            const el = document.getElementById(elId);
+            if (el) { el.value = parsed[key]; filled.push(key); }
+        }
+    }
+    return filled;
+}
+
+/* ==================== PHOTO SLOTS ==================== */
+function renderPhotoSlotPreviews(slotKey) {
+    const targetId = slotKey === 'slot1' ? 'preview-photo-slot-1' : 'preview-photo-slot-2';
+    const container = document.getElementById(targetId);
+    if (!container) return;
+    const list = state.formPhotos[slotKey] || [];
+    if (!list.length) { container.innerHTML = '<span class="col-span-3 text-[11px] text-slate-400 py-2">No photos yet</span>'; return; }
+    container.innerHTML = list.map((src, idx) => `
+        <div class="relative group rounded-lg overflow-hidden border border-slate-200 h-16 bg-slate-100">
+            <img src="${src}" alt="Photo ${idx+1}" class="w-full h-full object-cover">
+            <button type="button" onclick="removeFormPhoto('${slotKey}', ${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-900/80 text-white text-[10px] flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    `).join('');
+}
+
+function removeFormPhoto(slotKey, index) { state.formPhotos[slotKey].splice(index, 1); renderPhotoSlotPreviews(slotKey); }
+function clearMeasurementSlot(slotKey) {
+    state.formPhotos[slotKey] = [];
+    const inputId = slotKey === 'slot1' ? 'm-photo-slot-1' : 'm-photo-slot-2';
+    const inp = document.getElementById(inputId); if (inp) inp.value = '';
+    renderPhotoSlotPreviews(slotKey);
+}
+function handleMeasurementPhotosChange(event, slotKey) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    const readers = files.map(file => new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+    }));
+    Promise.all(readers).then(results => {
+        const valid = results.filter(Boolean);
+        state.formPhotos[slotKey] = [...(state.formPhotos[slotKey] || []), ...valid];
+        renderPhotoSlotPreviews(slotKey);
+        event.target.value = '';
+    });
+}
+
+/* ==================== MEASUREMENTS ==================== */
+function resetMeasurementsForm(values = {}) {
+    ['komor','chati','hata','mohori','jhul','sid','back','bp'].forEach(k => {
+        const el = document.getElementById('m-' + k);
+        if (el) el.value = values[k] || '';
+    });
+}
+function getMeasurementsFromForm() {
+    const out = {};
+    ['komor','chati','hata','mohori','jhul','sid','back','bp'].forEach(k => {
+        const el = document.getElementById('m-' + k);
+        out[k] = el ? (el.value.trim() || '-') : '-';
+    });
+    return out;
+}
+
+/* ==================== PRICE LIST ==================== */
+function applyPriceListToRate() {
+    let sum = 0;
+    PRICE_LIST_ITEMS.forEach(item => {
+        const chk = document.getElementById('price-' + item.id);
+        const inp = document.getElementById('rate-' + item.id);
+        if (chk && inp && chk.checked) sum += Number(inp.value) || 0;
+    });
+    const r = document.getElementById('inp-rate'); if (r) r.value = sum;
+    updateOrderFormPreview();
+}
+function getSelectedPriceListNames() {
+    const names = [];
+    PRICE_LIST_ITEMS.forEach(item => {
+        const chk = document.getElementById('price-' + item.id);
+        if (chk && chk.checked) names.push(item.name);
+    });
+    return names;
+}
+
+/* ==================== ORDER FLOW ==================== */
+function prepareNewOrder() {
+    document.getElementById('order-edit-id').value = '';
+    document.getElementById('order-form-title').textContent = 'Create New Order';
+    document.getElementById('order-id-preview').textContent = getNextOrderId();
+    document.getElementById('order-form').reset();
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('inp-order-date').value = today;
+    document.getElementById('inp-rating').value = '5';
+    PRICE_LIST_ITEMS.forEach(item => {
+        const chk = document.getElementById('price-' + item.id);
+        const inp = document.getElementById('rate-' + item.id);
+        if (inp) inp.value = item.defaultRate;
+        if (chk) chk.checked = (item.id === 'plane-blouse' || item.id === 'astar');
+    });
+    resetMeasurementsForm({});
+    state.formPhotos = { slot1: [], slot2: [] };
+    renderPhotoSlotPreviews('slot1');
+    renderPhotoSlotPreviews('slot2');
+    clearAutoFillPhoto();
+    document.getElementById('inp-extra').value = 0;
+    document.getElementById('inp-advance').value = 100;
+    applyPriceListToRate();
+    switchTab('new-order');
+}
+
+function updateOrderFormPreview() {
+    const rate = Number(document.getElementById('inp-rate').value) || 0;
+    const extra = Number(document.getElementById('inp-extra').value) || 0;
+    const advance = Number(document.getElementById('inp-advance').value) || 0;
+    const total = rate + extra;
+    const due = Math.max(0, total - advance);
+    document.getElementById('form-calc-total').textContent = total;
+    document.getElementById('form-calc-advance').textContent = advance;
+    document.getElementById('form-calc-due').textContent = due;
+}
+
+function handleOrderSubmit(e) {
+    e.preventDefault();
+    const editId = document.getElementById('order-edit-id').value;
+    const existing = editId ? state.orders.find(o => o.id === editId) : null;
+    const orderObj = {
+        id: editId || getNextOrderId(),
+        customerName: document.getElementById('inp-cust-name').value.trim(),
+        phone: document.getElementById('inp-cust-phone').value.trim(),
+        receiverName: document.getElementById('inp-receiver-name').value.trim() || 'Self',
+        garmentType: document.getElementById('inp-garment-type').value,
+        orderDate: document.getElementById('inp-order-date').value || new Date().toISOString().split('T')[0],
+        deliveryDate: document.getElementById('inp-delivery-date').value,
+        rating: Number(document.getElementById('inp-rating').value) || 5,
+        measurementList: getMeasurementsFromForm(),
+        measurementPhotos: { slot1: [...(state.formPhotos.slot1||[])], slot2: [...(state.formPhotos.slot2||[])] },
+        selectedAddons: getSelectedPriceListNames(),
+        billItems: existing?.billItems ? [...existing.billItems] : [],
+        measurements: document.getElementById('inp-measurements').value.trim(),
+        rate: Number(document.getElementById('inp-rate').value) || 0,
+        extra: Number(document.getElementById('inp-extra').value) || 0,
+        advance: Number(document.getElementById('inp-advance').value) || 0,
+        status: document.getElementById('inp-status').value
+    };
+    if (!orderObj.customerName) { showToast('Customer name required'); return; }
+    if (editId) {
+        const idx = state.orders.findIndex(o => o.id === editId);
+        if (idx >= 0) state.orders[idx] = orderObj;
+    } else {
+        state.orders.unshift(orderObj);
+    }
+    saveState();
+    renderAll();
+    showToast('Order ' + orderObj.id + ' saved ✅');
+    openCustomerBill(orderObj.id);
+}
+
+function editOrder(orderId) {
+    const o = state.orders.find(item => item.id === orderId);
+    if (!o) return;
+    document.getElementById('order-edit-id').value = o.id;
+    document.getElementById('order-form-title').textContent = 'Edit Order ' + o.id;
+    document.getElementById('order-id-preview').textContent = o.id;
+    document.getElementById('inp-cust-name').value = o.customerName;
+    document.getElementById('inp-cust-phone').value = o.phone || '';
+    document.getElementById('inp-receiver-name').value = o.receiverName || 'Self';
+    document.getElementById('inp-garment-type').value = o.garmentType;
+    document.getElementById('inp-order-date').value = o.orderDate || '';
+    document.getElementById('inp-delivery-date').value = o.deliveryDate || '';
+    document.getElementById('inp-rating').value = String(o.rating || 5);
+    resetMeasurementsForm(o.measurementList || {});
+    state.formPhotos = { slot1: [...(o.measurementPhotos?.slot1||[])], slot2: [...(o.measurementPhotos?.slot2||[])] };
+    renderPhotoSlotPreviews('slot1'); renderPhotoSlotPreviews('slot2');
+    const selected = Array.isArray(o.selectedAddons) ? o.selectedAddons : [];
+    PRICE_LIST_ITEMS.forEach(item => {
+        const chk = document.getElementById('price-' + item.id);
+        if (chk) chk.checked = selected.includes(item.name);
+    });
+    document.getElementById('inp-measurements').value = o.measurements || '';
+    document.getElementById('inp-rate').value = o.rate || 0;
+    document.getElementById('inp-extra').value = o.extra || 0;
+    document.getElementById('inp-advance').value = o.advance || 0;
+    document.getElementById('inp-status').value = o.status || 'Pending';
+    clearAutoFillPhoto();
+    updateOrderFormPreview();
+    switchTab('new-order');
+}
+
+/* ==================== RENDER ADMIN ==================== */
+function renderDashboard() {
+    const totalOrders = state.orders.length;
+    const pendingOrders = state.orders.filter(o => o.status !== 'Delivered').length;
+    let totalAdvance = 0, totalDue = 0;
+    state.orders.forEach(o => {
+        const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+        totalAdvance += Number(o.advance)||0;
+        totalDue += Math.max(0, total - (Number(o.advance)||0));
+    });
+    document.getElementById('stat-total-orders').textContent = totalOrders;
+    document.getElementById('stat-pending-orders').textContent = pendingOrders;
+    document.getElementById('stat-total-advance').textContent = '₹' + totalAdvance;
+    document.getElementById('stat-total-due').textContent = '₹' + totalDue;
+    const recentEl = document.getElementById('dashboard-recent-orders');
+    if (!state.orders.length) { recentEl.innerHTML = '<p class="py-4 text-slate-500">No orders yet.</p>'; return; }
+    recentEl.innerHTML = state.orders.slice(0, 5).map(o => {
+        const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+        const due = Math.max(0, total - (Number(o.advance)||0));
+        return `<div class="py-3 flex flex-wrap justify-between items-center gap-2">
+            <div><span class="font-mono font-bold text-brand-700">${o.id}</span><span class="font-bold text-slate-900 ml-2">${o.customerName}</span><span class="text-slate-500 ml-2">• ${o.garmentType}</span></div>
+            <div class="flex items-center gap-3">
+                <span class="text-amber-500 font-bold">${formatStars(o.rating)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-100 font-semibold">${o.status}</span>
+                <span class="font-bold text-rose-700">Due: ₹${due}</span>
+                <button type="button" onclick="openCustomerBill('${o.id}')" class="px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 font-bold hover:bg-indigo-100">Bill</button>
+            </div></div>`;
+    }).join('');
+}
+
+function renderOrdersTable() {
+    const q = (document.getElementById('orders-search-input')?.value || '').toLowerCase().trim();
+    const statusFilter = document.getElementById('orders-status-filter')?.value || 'All';
+    const tbody = document.getElementById('orders-table-tbody');
+    const filtered = state.orders.filter(o => {
+        const ms = statusFilter === 'All' || o.status === statusFilter;
+        const mt = !q || o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || o.garmentType.toLowerCase().includes(q);
+        return ms && mt;
+    });
+    if (!filtered.length) { tbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-slate-500">No matching orders.</td></tr>'; return; }
+    tbody.innerHTML = filtered.map(o => {
+        const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+        const due = Math.max(0, total - (Number(o.advance)||0));
+        return `<tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-mono font-bold text-brand-700">${o.id}</td>
+            <td class="py-3 px-4"><div class="font-bold text-slate-900">${o.customerName}</div><div class="text-[11px] text-slate-500">Receiver: ${o.receiverName||'Self'}</div></td>
+            <td class="py-3 px-4 font-medium">${o.garmentType}</td>
+            <td class="py-3 px-4 text-amber-500 font-bold">${formatStars(o.rating)} (${o.rating||5}/5)</td>
+            <td class="py-3 px-4">${o.deliveryDate||'-'}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 font-semibold">${o.status}</span></td>
+            <td class="py-3 px-4 text-right font-bold text-rose-700">₹${due}</td>
+            <td class="py-3 px-4 text-center space-x-1">
+                <button type="button" onclick="openCustomerBill('${o.id}')" class="px-2.5 py-1 rounded bg-indigo-600 text-white font-bold hover:bg-indigo-700">Bill</button>
+                <button type="button" onclick="editOrder('${o.id}')" class="px-2.5 py-1 rounded bg-slate-200 text-slate-800 font-bold hover:bg-slate-300">Edit</button>
+            </td></tr>`;
+    }).join('');
+}
+
+function renderCustomersDirectory() {
+    const el = document.getElementById('customers-directory-list');
+    const map = new Map();
+    state.orders.forEach(o => {
+        const key = o.customerName.toLowerCase();
+        const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+        const due = Math.max(0, total - (Number(o.advance)||0));
+        if (!map.has(key)) map.set(key, { name:o.customerName, phone:o.phone||'-', ordersCount:0, due:0 });
+        const e = map.get(key);
+        e.ordersCount += 1; e.due += due;
+    });
+    const list = Array.from(map.values());
+    if (!list.length) { el.innerHTML = '<p class="py-4 text-slate-500">No customers yet.</p>'; return; }
+    el.innerHTML = list.map(c => `<div class="py-3 flex justify-between items-center">
+        <div><p class="font-bold text-slate-900">${c.name}</p><p class="text-slate-500">Phone: ${c.phone} • ${c.ordersCount} order(s)</p></div>
+        <span class="font-bold ${c.due > 0 ? 'text-rose-700' : 'text-emerald-700'}">Due: ₹${c.due}</span></div>`).join('');
+}
+
+function renderOwnerBookings() {
+    const el = document.getElementById('owner-bookings-list');
+    if (!state.bookings.length) { el.innerHTML = '<p class="py-4 text-slate-500">No bookings yet.</p>'; return; }
+    el.innerHTML = state.bookings.map((b, idx) => `<div class="py-3 flex flex-wrap justify-between items-start gap-2">
+        <div>
+            <p class="font-bold text-slate-900">${b.customerName} <span class="text-slate-500 font-normal">(${b.phone || 'No phone'})</span></p>
+            <p class="text-brand-700 font-semibold">${b.serviceType} • ${b.preferredDate} (${b.timeSlot}) • <span class="text-amber-600">${formatStars(b.rating)} (${b.rating}/5)</span></p>
+            ${b.notes ? `<p class="text-slate-600 mt-0.5">${b.notes}</p>` : ''}
+        </div>
+        <button type="button" onclick="convertBookingToOrder(${idx})" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold hover:bg-emerald-100">
+            <i class="fa-solid fa-arrow-right mr-1"></i>To Order
+        </button></div>`).join('');
+}
+
+function convertBookingToOrder(index) {
+    const b = state.bookings[index]; if (!b) return;
+    prepareNewOrder();
+    document.getElementById('inp-cust-name').value = b.customerName;
+    document.getElementById('inp-cust-phone').value = b.phone || '';
+    document.getElementById('inp-receiver-name').value = b.receiverName || 'Self';
+    document.getElementById('inp-delivery-date').value = b.preferredDate || '';
+    document.getElementById('inp-measurements').value = b.notes || '';
+    document.getElementById('inp-rating').value = String(b.rating || 5);
+    switchTab('new-order');
+    showToast('Booking pre-filled');
+}
+
+function handleSettingsSubmit(e) {
+    e.preventDefault();
+    state.shop.name = document.getElementById('set-shop-name').value.trim() || 'PRIYOM VARIETY STORE';
+    state.shop.phone = document.getElementById('set-shop-phone').value.trim() || '9339054183';
+    state.shop.address = document.getElementById('set-shop-address').value.trim() || state.shop.address;
+    saveState(); syncShopHeaders(); showToast('Settings saved ✅');
+}
+
+/* ==================== CUSTOMER PORTAL ==================== */
+function openCustomerPortal() {
+    document.getElementById('shop-app-wrapper').classList.add('hidden');
+    document.getElementById('customer-portal-view').classList.remove('hidden');
+    syncShopHeaders();
+    renderShowcase();
+    renderShowcasePreviousOrders();
+    renderShowcasePriceList();
+    renderCustomerBillbook();
+    renderBookingRequestsList();
+    renderCustomerLinks();
+}
+function openCustomerShowcase() { openCustomerPortal(); switchCustomerSection('showcase'); }
+function openCustomerBookingDirect() { openCustomerPortal(); switchCustomerSection('booking'); }
+function openCustomerBill(orderId) {
+    if (!state.orders.length) { showToast('No orders'); return; }
+    state.currentBillOrderId = orderId;
+    openCustomerPortal();
+    populateBillCard(orderId);
+    switchCustomerSection('bill');
+}
+function openCustomerBillbookForCurrentOrder() {
+    const input = document.getElementById('billbook-search-input');
+    if (input) input.value = '';
+    switchCustomerSection('billbook');
+    renderCustomerBillbook();
+}
+function exitCustomerView() {
+    document.getElementById('customer-portal-view').classList.add('hidden');
+    document.getElementById('shop-app-wrapper').classList.remove('hidden');
+    renderAll();
+}
+function switchCustomerSection(section) {
+    document.getElementById('customer-showcase-panel').classList.toggle('hidden', section !== 'showcase');
+    document.getElementById('customer-booking-panel').classList.toggle('hidden', section !== 'booking');
+    document.getElementById('customer-links-panel').classList.toggle('hidden', section !== 'links');
+    document.getElementById('portal-bill-card').classList.toggle('hidden', section !== 'bill');
+    document.getElementById('portal-billbook-panel').classList.toggle('hidden', section !== 'billbook');
+    document.getElementById('bill-action-buttons').classList.toggle('hidden', section !== 'bill');
+    document.getElementById('bill-action-buttons').classList.toggle('flex', section === 'bill');
+    if (section === 'showcase') { renderShowcase(); renderShowcasePreviousOrders(); renderShowcasePriceList(); renderCustomerLinks(); }
+    if (section === 'billbook') renderCustomerBillbook();
+    if (section === 'booking') renderBookingRequestsList();
+    if (section === 'links') renderCustomerLinks();
+}
+function filterShowcaseCategory(cat) {
+    state.activeShowcaseCategory = cat;
+    document.querySelectorAll('.showcase-cat-btn').forEach(btn => {
+        const active = btn.getAttribute('data-cat') === cat;
+        btn.classList.toggle('bg-slate-900', active); btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active); btn.classList.toggle('text-slate-700', !active);
+    });
+    renderShowcase();
+}
+function renderShowcase() {
+    const grid = document.getElementById('customer-showcase-grid');
+    const items = state.activeShowcaseCategory === 'All' ? SHOWCASE_ITEMS : SHOWCASE_ITEMS.filter(i => i.category === state.activeShowcaseCategory);
+    grid.innerHTML = items.map(item => `<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+        <img src="${item.image}" alt="${item.title}" class="w-full h-40 object-cover">
+        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+            <div><div class="flex justify-between items-center gap-2">
+                <span class="text-[11px] font-bold uppercase text-indigo-600">${item.category}</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">${item.badge}</span>
+            </div><h3 class="font-bold text-slate-900 text-base mt-1">${item.title}</h3>
+            <p class="text-xs text-slate-600 mt-1">${item.desc}</p></div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+                <span class="font-extrabold text-emerald-700 text-sm">${item.price}</span>
+                <button type="button" onclick="openCustomerBookingDirect()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold">Book Now</button>
+            </div></div></div>`).join('');
+}
+function renderShowcasePreviousOrders() {
+    const tbody = document.getElementById('showcase-previous-orders-tbody');
+    if (!tbody) return;
+    if (!state.orders.length) { tbody.innerHTML = '<tr><td colspan="6" class="py-5 text-center text-slate-500">No orders yet.</td></tr>'; return; }
+    tbody.innerHTML = state.orders.map(o => `<tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-4 font-mono font-bold text-brand-700">${o.id}</td>
+        <td class="py-2.5 px-4 font-bold text-slate-900">${o.customerName}</td>
+        <td class="py-2.5 px-4 text-slate-700">${o.garmentType}</td>
+        <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full bg-slate-100 font-semibold">${o.status}</span></td>
+        <td class="py-2.5 px-4 text-amber-500 font-bold whitespace-nowrap">${formatStars(o.rating)} (${o.rating||5}/5)</td>
+        <td class="py-2.5 px-4 text-slate-600">${o.measurements || '-'}</td></tr>`).join('');
+}
+function renderShowcasePriceList() {
+    const tbody = document.getElementById('showcase-price-list-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = PRICE_LIST_ITEMS.map(item => `<tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-4 font-bold text-slate-900">${item.name}</td>
+        <td class="py-2.5 px-4 text-slate-600">${item.desc}</td>
+        <td class="py-2.5 px-4 text-right font-extrabold text-emerald-700">₹${item.defaultRate}</td></tr>`).join('');
+}
+
+/* ==================== BILL ==================== */
+function formatMeasurementItems(o) {
+    const m = o.measurementList || {};
+    const list = [['Komor',m.komor||'-'],['Chati',m.chati||'-'],['Hata',m.hata||'-'],['Mohori',m.mohori||'-'],['Jhul',m.jhul||'-'],['Sid',m.sid||'-'],['Back',m.back||'-'],['BP',m.bp||'-']];
+    let html = list.map(([label, val]) => `<div class="bg-white border border-slate-200 rounded-lg px-3 py-2 flex justify-between items-center"><span class="font-bold text-slate-600">${label}:</span><span class="font-extrabold text-slate-900">${val}</span></div>`).join('');
+    const addons = Array.isArray(o.selectedAddons) && o.selectedAddons.length ? o.selectedAddons.join(', ') : '';
+    const note = o.measurements || '';
+    if (addons || note) {
+        html += `<div class="col-span-2 sm:col-span-4 bg-white border border-slate-200 rounded-lg px-3 py-2 text-slate-700">${addons ? `<span class="font-bold text-indigo-700">Add-ons:</span> ${addons}` : ''}${addons && note ? ' • ' : ''}${note ? `<span class="font-bold">Note:</span> ${note}` : ''}</div>`;
+    }
+    return html;
+}
+function addChainToBill() {
+    const o = state.orders.find(item => item.id === state.currentBillOrderId) || state.orders[0];
+    if (!o) return;
+    o.billItems = Array.isArray(o.billItems) ? o.billItems : [];
+    o.billItems.push({ name:'Chain', amount:CHAIN_RATE });
+    o.extra = (Number(o.extra)||0) + CHAIN_RATE;
+    saveState(); populateBillCard(o.id); renderAll();
+    showToast('Chain (₹' + CHAIN_RATE + ') added');
+}
+function removeBillItem(index) {
+    const o = state.orders.find(item => item.id === state.currentBillOrderId);
+    if (!o || !Array.isArray(o.billItems)) return;
+    const removed = o.billItems[index]; if (!removed) return;
+    o.billItems.splice(index, 1);
+    o.extra = Math.max(0, (Number(o.extra)||0) - (Number(removed.amount)||0));
+    saveState(); populateBillCard(o.id); renderAll();
+    showToast('Item removed');
+}
+function renderBillItems(o) {
+    const box = document.getElementById('portal-bill-items-list');
+    const items = Array.isArray(o.billItems) ? o.billItems : [];
+    if (!items.length) { box.innerHTML = '<div class="px-3.5 py-2.5 text-slate-500">No extra items. Click "+ Chain".</div>'; return; }
+    box.innerHTML = items.map((it, idx) => `<div class="px-3.5 py-2 flex justify-between items-center">
+        <span class="font-bold text-slate-800"><i class="fa-solid fa-link text-amber-600 mr-1.5"></i>${it.name}</span>
+        <div class="flex items-center gap-3"><span class="font-extrabold text-slate-900">₹${Number(it.amount)||0}</span><button type="button" onclick="removeBillItem(${idx})" class="no-print text-rose-600 hover:underline text-[11px] font-bold">Remove</button></div></div>`).join('');
+}
+function renderBillPhotos(o) {
+    const section = document.getElementById('portal-bill-photos-section');
+    const grid = document.getElementById('portal-bill-photos-grid');
+    const p1 = (o.measurementPhotos?.slot1||[]).map(src => ({ src, tag:'Slot 1' }));
+    const p2 = (o.measurementPhotos?.slot2||[]).map(src => ({ src, tag:'Slot 2' }));
+    const all = [...p1, ...p2];
+    if (!all.length) { section.classList.add('hidden'); grid.innerHTML = ''; return; }
+    section.classList.remove('hidden');
+    grid.innerHTML = all.map(item => `<div class="bg-white border border-slate-200 rounded-lg p-1.5 space-y-1"><img src="${item.src}" alt="${item.tag}" class="w-full h-24 object-cover rounded"><p class="text-[10px] font-bold text-slate-500 uppercase text-center">${item.tag}</p></div>`).join('');
+}
+function populateBillCard(orderId) {
+    const o = state.orders.find(item => item.id === orderId) || state.orders[0];
+    if (!o) return;
+    state.currentBillOrderId = o.id;
+    const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+    const advance = Number(o.advance)||0;
+    const due = Math.max(0, total - advance);
+    document.getElementById('portal-order-id').textContent = o.id;
+    document.getElementById('portal-order-date').textContent = o.orderDate || '-';
+    document.getElementById('portal-delivery-date').textContent = o.deliveryDate || '-';
+    document.getElementById('portal-cust-name').textContent = o.customerName;
+    const custPhoneEl = document.getElementById('portal-cust-phone');
+    if (custPhoneEl) custPhoneEl.textContent = o.phone || 'Not provided';
+    document.getElementById('portal-receiver-name').textContent = o.receiverName || 'Self';
+    document.getElementById('portal-garment-type').textContent = o.garmentType;
+    document.getElementById('portal-order-status').textContent = 'Status: ' + o.status;
+    document.getElementById('portal-order-rating').textContent = `${formatStars(o.rating)} (${o.rating||5}/5)`;
+    document.getElementById('portal-measurements-list').innerHTML = formatMeasurementItems(o);
+    renderBillItems(o); renderBillPhotos(o);
+    document.getElementById('portal-rate').textContent = o.rate || 0;
+    document.getElementById('portal-extra').textContent = o.extra || 0;
+    document.getElementById('portal-total').textContent = total;
+    document.getElementById('portal-advance').textContent = advance;
+    document.getElementById('portal-due').textContent = due;
+}
+function renderCustomerBillbook() {
+    const q = (document.getElementById('billbook-search-input')?.value || '').toLowerCase().trim();
+    const tbody = document.getElementById('customer-billbook-tbody');
+    const rows = state.orders.filter(o => {
+        if (!q) return true;
+        return o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q) || (o.receiverName||'').toLowerCase().includes(q) || o.garmentType.toLowerCase().includes(q);
+    });
+    const avg = rows.length ? (rows.reduce((acc, o) => acc + (Number(o.rating)||5), 0) / rows.length).toFixed(1) : '0.0';
+    const completedCount = rows.filter(o => o.status === 'Ready' || o.status === 'Delivered').length;
+    document.getElementById('billbook-avg-rating').textContent = `★ ${avg} / 5`;
+    document.getElementById('billbook-total-count').textContent = String(rows.length);
+    document.getElementById('billbook-completed-count').textContent = String(completedCount);
+    if (!rows.length) { tbody.innerHTML = '<tr><td colspan="8" class="py-6 text-center text-slate-500">No orders match.</td></tr>'; return; }
+    tbody.innerHTML = rows.map(o => `<tr class="hover:bg-slate-50">
+        <td class="py-2.5 px-3.5 font-mono font-bold text-brand-700">${o.id}</td>
+        <td class="py-2.5 px-3.5 font-semibold">${o.customerName} <span class="text-slate-400">(${o.receiverName||'Self'})</span></td>
+        <td class="py-2.5 px-3.5">${o.garmentType}</td>
+        <td class="py-2.5 px-3.5">${o.deliveryDate||'-'}</td>
+        <td class="py-2.5 px-3.5">${o.status}</td>
+        <td class="py-2.5 px-3.5 text-amber-500 font-bold whitespace-nowrap">${formatStars(o.rating)} (${o.rating||5}/5)</td>
+        <td class="py-2.5 px-3.5 text-slate-600">${o.measurements || '-'}</td>
+        <td class="py-2.5 px-3.5 text-center no-print"><button type="button" onclick="openCustomerBill('${o.id}')" class="px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 font-bold hover:bg-indigo-100">Open</button></td></tr>`).join('');
+}
+function clearBillbookFilter() { const input = document.getElementById('billbook-search-input'); if (input) input.value = ''; renderCustomerBillbook(); }
+
+/* ==================== BOOKING ==================== */
+function collectBookingFromForm() {
+    return {
+        customerName: document.getElementById('book-cust-name').value.trim(),
+        phone: document.getElementById('book-cust-phone').value.trim(),
+        receiverName: document.getElementById('book-receiver-name').value.trim() || 'Self',
+        serviceType: document.getElementById('book-service-type').value,
+        preferredDate: document.getElementById('book-preferred-date').value,
+        rating: Number(document.getElementById('book-rating').value) || 5,
+        timeSlot: document.getElementById('book-time-slot').value,
+        notes: document.getElementById('book-notes').value.trim()
+    };
+}
+
+function handleOnlineBookingSubmit(e) {
+    e.preventDefault();
+    const req = collectBookingFromForm();
+    if (!req.customerName) { showToast('Name required'); return; }
+    state.bookings.unshift(req);
+    saveState();
+    const form = document.getElementById('online-booking-form');
+    if (form) form.reset();
+    const pd = document.getElementById('book-preferred-date');
+    if (pd) pd.value = new Date().toISOString().split('T')[0];
+    renderBookingRequestsList();
+    renderOwnerBookings();
+    syncShopHeaders();
+    showToast('Booking request saved ✅');
+}
+
+function sendBookingViaWhatsApp() {
+    const req = collectBookingFromForm();
+    if (!req.customerName) { showToast('আগে নাম লিখুন'); return; }
+    const lines = [
+        `নমস্কার ${state.shop.name}!`,
+        `Booking Request:`,
+        `Name: ${req.customerName}`,
+        `Phone: ${req.phone || '-'}`,
+        `Receiver: ${req.receiverName}`,
+        `Service: ${req.serviceType}`,
+        `Preferred Date: ${req.preferredDate || '-'}`,
+        `Time Slot: ${req.timeSlot}`,
+        `Rating: ${req.rating}/5`,
+        req.notes ? `Notes: ${req.notes}` : ''
+    ].filter(Boolean);
+    openWhatsApp(lines.join('\n'));
+}
+
+function renderBookingRequestsList() {
+    const el = document.getElementById('booking-requests-list');
+    if (!el) return;
+    if (!state.bookings.length) { el.innerHTML = '<p class="py-4 text-slate-500">No booking requests yet.</p>'; return; }
+    el.innerHTML = state.bookings.map(b => `<div class="py-3 flex flex-wrap justify-between items-start gap-2">
+        <div>
+            <p class="font-bold text-slate-900">${escapeHtml(b.customerName)} <span class="text-slate-500 font-normal">(${escapeHtml(b.phone || 'No phone')})</span></p>
+            <p class="text-emerald-700 font-semibold">${escapeHtml(b.serviceType)} • ${escapeHtml(b.preferredDate || '-')} (${escapeHtml(b.timeSlot || '-')})</p>
+            <p class="text-amber-600 font-bold">${formatStars(b.rating)} (${b.rating || 5}/5)</p>
+            ${b.notes ? `<p class="text-slate-600 mt-0.5">${escapeHtml(b.notes)}</p>` : ''}
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-slate-100 font-semibold text-slate-600">Receiver: ${escapeHtml(b.receiverName || 'Self')}</span>
+    </div>`).join('');
+}
+
+/* ==================== WHATSAPP / SHARE HELPERS ==================== */
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+}
+
+function formatWhatsAppNumber(phone) {
+    const digits = String(phone || '').replace(/\D/g, '');
+    if (!digits) return '';
+    return digits.length === 10 ? '91' + digits : digits;
+}
+
+function waNumber() {
+    return formatWhatsAppNumber(state.shop.phone || '9339054183');
+}
+
+function openWhatsApp(text, targetPhone) {
+    const phone = formatWhatsAppNumber(targetPhone) || waNumber();
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+async function copyText(text) {
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        showToast('Copied ✅');
+        return true;
+    } catch (e) { showToast('Copy failed'); return false; }
+}
+
+function chatWithShopOnWhatsApp() {
+    openWhatsApp(`নমস্কার ${state.shop.name}! আমি আপনার সার্ভিস সম্পর্কে জানতে চাই।`);
+}
+function buildShareUrl() {
+    return location.origin + location.pathname + '?share=links';
+}
+function buildFacebookCaption() {
+    return `🛍️ ${state.shop.name} — Babugram, Raghunathpur
+✂️ Blouse, Churidar, Lehenga stitching | 🔗 Bag chain & runner repair | 🧸 Teddy, gift & variety items
+⭐ Rating: ${getAverageRating()} / 5 (${state.orders.length} orders)
+📞 WhatsApp: ${state.shop.phone}
+👉 Book now: ${buildShareUrl()}
+#PriyomVarietyStore #Babugram #Raghunathpur #Tailoring #Purulia`;
+}
+function copyFacebookCaption() { copyText(buildFacebookCaption()); }
+function shareOnFacebook() {
+    copyText(buildFacebookCaption());
+    window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(buildShareUrl()), '_blank', 'width=640,height=560');
+}
+
+function shareBillOnWhatsApp() {
+    const o = state.orders.find(x => x.id === state.currentBillOrderId) || state.orders[0];
+    if (!o) { showToast('No order'); return; }
+    const total = (Number(o.rate)||0) + (Number(o.extra)||0);
+    const due = Math.max(0, total - (Number(o.advance)||0));
+    const m = o.measurementList || {};
+    const lines = [
+        `*${state.shop.name}*`,
+        `Order: ${o.id}`,
+        `Customer: ${o.customerName}${o.receiverName && o.receiverName !== 'Self' ? ' (Receiver: ' + o.receiverName + ')' : ''}`,
+        `Garment: ${o.garmentType}`,
+        `Order Date: ${o.orderDate || '-'}`,
+        `Delivery: ${o.deliveryDate || '-'}`,
+        `Status: ${o.status}`,
+        `Rating: ${formatStars(o.rating)} (${o.rating || 5}/5)`,
+        `--- Measurements ---`,
+        `Komor: ${m.komor||'-'} | Chati: ${m.chati||'-'} | Hata: ${m.hata||'-'}`,
+        `Mohori: ${m.mohori||'-'} | Jhul: ${m.jhul||'-'} | Sid: ${m.sid||'-'}`,
+        `Back: ${m.back||'-'} | BP: ${m.bp||'-'}`,
+        ...(Array.isArray(o.billItems) && o.billItems.length ? ['--- Extra Items ---', ...o.billItems.map(i => `${i.name}: ₹${i.amount}`)] : []),
+        `--- Bill ---`,
+        `Rate: ₹${o.rate||0}`,
+        `Extra: ₹${o.extra||0}`,
+        `Total: ₹${total}`,
+        `Advance: ₹${o.advance||0}`,
+        `Due: ₹${due}`,
+        `Phone: ${state.shop.phone}`
+    ];
+
+    const customerWa = formatWhatsAppNumber(o.phone);
+    if (customerWa) {
+        showToast('Opening customer WhatsApp (' + o.phone + ')...');
+        openWhatsApp(lines.join('\n'), customerWa);
+    } else {
+        showToast('Customer phone missing! Opening shop WhatsApp...');
+        openWhatsApp(lines.join('\n'));
+    }
+}
+
+function downloadCustomerBillPDF() {
+    const el = document.getElementById('portal-bill-card');
+    if (!el) return;
+    if (typeof html2pdf === 'undefined') { showToast('PDF library লোড হয়নি — Print ব্যবহার করুন'); window.print(); return; }
+    showToast('Generating PDF...');
+    html2pdf().set({
+        margin: 10,
+        filename: (state.currentBillOrderId || 'bill') + '.pdf',
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(el).save();
+}
+
+/* ==================== LIVE VIEWERS ==================== */
+function renderLiveViewersList() {
+    const list = document.getElementById('live-viewers-list');
+    if (!list) return;
+    list.innerHTML = LIVE_VIEWERS.map((v, idx) => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold flex-shrink-0">${escapeHtml(v.name.charAt(0))}</div>
+                <div class="min-w-0">
+                    <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(v.name)}</p>
+                    <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.activity)} • ${escapeHtml(v.time)}</p>
+                </div>
+            </div>
+            <button type="button" onclick="messageLiveViewer(${idx})" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex-shrink-0">
+                <i class="fa-brands fa-whatsapp mr-1"></i>Message
+            </button>
+        </div>`).join('') || '<p class="text-xs text-slate-500">No viewers right now.</p>';
+}
+function messageLiveViewer(idx) {
+    const v = LIVE_VIEWERS[idx]; if (!v) return;
+    const msg = (document.getElementById('wa-quick-message')?.value || '').trim() || `নমস্কার ${v.name}! ${state.shop.name} থেকে বলছি।`;
+    openWhatsApp(msg, v.phone);
+}
+function openLiveViewersModal() {
+    renderLiveViewersList();
+    const m = document.getElementById('live-viewers-modal');
+    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+}
+function closeLiveViewersModal() {
+    const m = document.getElementById('live-viewers-modal');
+    if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+}
+
+/* ==================== LINKS RENDERING ==================== */
+function linkStyle(color) { return LINK_STYLES[color] || LINK_STYLES.custom; }
+
+function renderCustomerLinks() {
+    const active = state.links.filter(l => l.active !== false);
+    const grid = document.getElementById('customer-links-grid');
+    if (grid) {
+        grid.innerHTML = active.length ? active.map(l => {
+            const st = linkStyle(l.color);
+            return `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener"
+                class="flex items-center justify-between gap-3 p-3.5 rounded-xl text-white font-bold text-sm shadow-sm ${st.bg} ${st.hover} transition">
+                <span class="flex items-center gap-3"><i class="${st.icon} text-lg"></i><span>${escapeHtml(l.platform)}</span></span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+            </a>`;
+        }).join('') : '<p class="text-xs text-slate-500 py-2">No links added yet.</p>';
+    }
+    const sc = document.getElementById('customer-showcase-links');
+    if (sc) {
+        sc.innerHTML = active.length ? active.map(l => {
+            const st = linkStyle(l.color);
+            return `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener"
+                class="flex items-center gap-2 p-2.5 rounded-xl text-white text-xs font-bold shadow-sm ${st.bg} ${st.hover}">
+                <i class="${st.icon}"></i><span class="truncate">${escapeHtml(l.platform)}</span></a>`;
+        }).join('') : '<p class="text-xs text-slate-500 col-span-3">No links yet.</p>';
+    }
+}
+
+function renderAdminLinks() {
+    const el = document.getElementById('admin-links-list');
+    if (!el) return;
+    if (!state.links.length) { el.innerHTML = '<p class="p-4 text-slate-500">No links yet.</p>'; return; }
+    el.innerHTML = state.links.map(l => {
+        const st = linkStyle(l.color);
+        const hidden = l.active === false;
+        return `<div class="p-3 flex flex-wrap justify-between items-center gap-2 ${hidden ? 'opacity-60' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-lg ${st.bg} text-white flex items-center justify-center flex-shrink-0"><i class="${st.icon}"></i></span>
+                <div class="min-w-0">
+                    <p class="font-bold text-slate-900">${escapeHtml(l.platform)} ${hidden ? '<span class="text-[10px] text-slate-400">(hidden)</span>' : ''}</p>
+                    <p class="text-[11px] text-slate-500 truncate max-w-[260px]">${escapeHtml(l.url)}</p>
+                </div>
+            </div>
+            <div class="flex gap-1.5">
+                <button type="button" onclick="toggleLinkActive('${l.id}')" class="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">${hidden ? 'Show' : 'Hide'}</button>
+                <button type="button" onclick="editLink('${l.id}')" class="px-2.5 py-1 rounded bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold">Edit</button>
+                <button type="button" onclick="deleteLink('${l.id}')" class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 hover:bg-rose-100 font-bold">Delete</button>
+            </div></div>`;
+    }).join('');
+}
+
+function handleLinkSubmit(e) {
+    e.preventDefault();
+    const id = document.getElementById('link-edit-id').value;
+    const platform = document.getElementById('link-platform').value.trim();
+    let url = document.getElementById('link-url').value.trim();
+    const color = document.getElementById('link-color').value;
+    if (!platform || !url) { showToast('Platform & URL দিন'); return; }
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    if (id) {
+        const l = state.links.find(x => x.id === id);
+        if (l) { l.platform = platform; l.url = url; l.color = color; }
+    } else {
+        state.links.push({ id: 'lk-' + Date.now(), platform, url, color, active: true });
+    }
+    saveState(); resetLinkForm(); renderAdminLinks(); renderCustomerLinks();
+    showToast('Link saved ✅');
+}
+function editLink(id) {
+    const l = state.links.find(x => x.id === id); if (!l) return;
+    document.getElementById('link-edit-id').value = l.id;
+    document.getElementById('link-platform').value = l.platform;
+    document.getElementById('link-url').value = l.url;
+    document.getElementById('link-color').value = l.color || 'custom';
+    const btn = document.querySelector('#link-form button[type="submit"]');
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-floppy-disk mr-1"></i> Update Link';
+}
+function resetLinkForm() {
+    const f = document.getElementById('link-form'); if (f) f.reset();
+    const idEl = document.getElementById('link-edit-id'); if (idEl) idEl.value = '';
+    const btn = document.querySelector('#link-form button[type="submit"]');
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-plus mr-1"></i> Add Link';
+}
+function deleteLink(id) {
+    if (!confirm('এই লিংকটা ডিলিট করবেন?')) return;
+    state.links = state.links.filter(x => x.id !== id);
+    saveState(); renderAdminLinks(); renderCustomerLinks(); showToast('Link deleted');
+}
+function toggleLinkActive(id) {
+    const l = state.links.find(x => x.id === id); if (!l) return;
+    l.active = l.active === false;
+    saveState(); renderAdminLinks(); renderCustomerLinks();
+    showToast(l.active ? 'Link visible' : 'Link hidden');
+}
+
+/* ==================== SHARE LINKS ==================== */
+function buildLinksShareText() {
+    const active = state.links.filter(l => l.active !== false);
+    return [
+        `🛍️ ${state.shop.name}`,
+        `📍 ${state.shop.address}`,
+        `📞 ${state.shop.phone}`,
+        '',
+        ...active.map(l => `👉 ${l.platform}: ${l.url}`),
+        '',
+        `💬 WhatsApp: https://wa.me/${waNumber()}`
+    ].join('\n');
+}
+function copyLinksShareText() { copyText(buildLinksShareText()); }
+function copySingleShareLink() { copyText(buildShareUrl()); }
+async function shareLinksNative() {
+    const url = buildShareUrl();
+    const text = buildLinksShareText();
+    if (navigator.share) {
+        try { await navigator.share({ title: state.shop.name, text, url }); return; }
+        catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    await copyText(text + '\n' + url);
+}
+
+function openSharedLinksView() {
+    const overlay = document.getElementById('shared-links-view');
+    if (!overlay) return;
+    document.getElementById('shared-shop-name').textContent = state.shop.name;
+    document.getElementById('shared-shop-address').textContent = state.shop.address;
+    document.getElementById('shared-shop-phone').textContent = '📞 ' + state.shop.phone;
+    const active = state.links.filter(l => l.active !== false);
+    document.getElementById('shared-links-grid').innerHTML = active.length ? active.map(l => {
+        const st = linkStyle(l.color);
+        return `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener"
+            class="flex items-center justify-between p-4 rounded-2xl bg-white/95 shadow-lg hover:scale-[1.02] transition text-slate-900 font-bold">
+            <span class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl ${st.bg} text-white flex items-center justify-center"><i class="${st.icon} text-lg"></i></span>
+                <span>${escapeHtml(l.platform)}</span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-slate-400"></i></a>`;
+    }).join('') : '<p class="text-white text-center text-sm">No links yet.</p>';
+    if (!overlay.querySelector('.shared-close-btn')) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shared-close-btn fixed top-4 right-4 z-10 px-3 py-1.5 rounded-lg bg-white/20 text-white text-xs font-bold backdrop-blur';
+        btn.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i>Close';
+        btn.onclick = () => { overlay.classList.add('hidden'); history.replaceState(null, '', location.pathname); };
+        overlay.appendChild(btn);
+    }
+    overlay.classList.remove('hidden');
+}
+
+/* ==================== INIT ==================== */
+function initApp() {
+    loadState();
+    const today = new Date().toISOString().split('T')[0];
+    const od = document.getElementById('inp-order-date'); if (od && !od.value) od.value = today;
+    const bd = document.getElementById('book-preferred-date'); if (bd && !bd.value) bd.value = today;
+    renderPhotoSlotPreviews('slot1');
+    renderPhotoSlotPreviews('slot2');
+    renderAll();
+    renderShowcase();
+    renderShowcasePreviousOrders();
+    renderShowcasePriceList();
+    renderBookingRequestsList();
+    renderLiveViewersList();
+    const params = new URLSearchParams(location.search);
+    if (params.get('share') === 'links') openSharedLinksView();
+}
+window.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
